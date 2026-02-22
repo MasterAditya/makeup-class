@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Make-Up Class System{% endblock %}
+
+{% block content %}
+<div class="home-container">
+    <div class="hero-section">
+        <h2 class="hero-title">Welcome to <span class="gradient-text">Make-Up Class</span><br>Management System</h2>
+        <p class="subtitle">LPU Smart Campus Solution — Powered by AI</p>
+    </div>
+    
+    <div class="card-grid">
+        <div class="card">
+            <div class="card-icon">
+                <i class="fas fa-chalkboard-teacher"></i>
+            </div>
+            <h3>Faculty Portal</h3>
+            <p>Schedule make-up classes, generate unique remedial codes, and track student attendance in real-time.</p>
+            <div class="card-links">
+                <a href="/faculty/create" class="btn"><i class="fas fa-plus"></i> Create Session</a>
+                <a href="/faculty/sessions" class="btn btn-secondary"><i class="fas fa-list"></i> View Sessions</a>
+                <a href="/faculty/dashboard" class="btn btn-secondary"><i class="fas fa-chart-bar"></i> Dashboard</a>
+            </div>
+        </div>
+        
+        <div class="card">
+            <div class="card-icon">
+                <i class="fas fa-user-graduate"></i>
+            </div>
+            <h3>Student Portal</h3>
+            <p>Mark your attendance for make-up classes using the unique remedial code provided by your faculty.</p>
+            <div class="card-links">
+                <a href="/student/attendance" class="btn btn-success"><i class="fas fa-check-circle"></i> Mark Attendance</a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="stats-summary">
+        <div class="stat-item">
+            <span class="stat-number">{{ stats.total_sessions }}</span>
+            <span class="stat-label">Total Sessions</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-number">{{ stats.total_attendance }}</span>
+            <span class="stat-label">Attendance Records</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-number">{{ stats.total_courses }}</span>
+            <span class="stat-label">Active Courses</span>
+        </div>
+    </div>
+</div>
+{% endblock %}

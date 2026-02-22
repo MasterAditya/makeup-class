@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Make-Up Class System{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <h1>
+                <a href="/">
+                    <span class="logo-icon"><i class="fas fa-graduation-cap"></i></span>
+                    Make-Up Class System
+                </a>
+            </h1>
+            <span class="header-badge">LPU Smart Campus</span>
+        </div>
+        <nav class="main-nav">
+            <a href="/"><span><i class="fas fa-home"></i> Home</span></a>
+            <a href="/faculty/create"><span><i class="fas fa-plus-circle"></i> Create Session</span></a>
+            <a href="/faculty/sessions"><span><i class="fas fa-list"></i> Sessions</span></a>
+            <a href="/faculty/dashboard"><span><i class="fas fa-chart-line"></i> Dashboard</span></a>
+            <a href="/faculty/smart-schedule"><span><i class="fas fa-brain"></i> AI Schedule</span></a>
+            <a href="/student/attendance"><span><i class="fas fa-user-check"></i> Mark Attendance</span></a>
+        </nav>
+    </header>
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+    <footer>
+        <p>&copy; 2026 LPU Make-Up Class System | <i class="fas fa-microchip"></i> Smart Campus Solution</p>
+    </footer>
+    {% block extra_scripts %}{% endblock %}
+</body>
+</html>

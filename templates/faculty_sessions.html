@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block title %}All Sessions{% endblock %}
+
+{% block content %}
+<div class="page-container">
+    <div class="page-header">
+        <h2><i class="fas fa-calendar-check" style="color: var(--primary); margin-right: 0.5rem;"></i> Make-Up Sessions</h2>
+        <a href="/faculty/create" class="btn"><i class="fas fa-plus"></i> Create New</a>
+    </div>
+    
+    <form method="get" class="filter-form">
+        <div class="filter-row">
+            <select name="course_id">
+                <option value="">🎓 All Courses</option>
+                {% for course in courses %}
+                <option value="{{ course.id }}" {% if filters.course_id == course.id %}selected{% endif %}>
+                    {{ course.name }}
+                </option>
+                {% endfor %}
+            </select>
+            <input type="date" name="date_from" value="{{ filters.date_from or '' }}" placeholder="From Date">
+            <input type="date" name="date_to" value="{{ filters.date_to or '' }}" placeholder="To Date">
+            <button type="submit" class="btn"><i class="fas fa-filter"></i> Filter</button>
+            <a href="/faculty/sessions" class="btn btn-secondary"><i class="fas fa-times"></i> Clear</a>
+        </div>
+    </form>
+    
+    {% if sessions %}
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Course</th>
+                <th>Faculty</th>
+                <th>Remedial Code</th>
+                <th>Attendance</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for session in sessions %}
+            <tr>
+                <td>{{ session.session_date.strftime('%b %d, %Y %I:%M %p') }}</td>
+                <td>{{ session.course.name }}</td>
+                <td>{{ session.faculty.name }}</td>
+                <td><code class="code-badge">{{ session.remedial_code }}</code></td>
+                <td>{{ session.attendances|length }} students</td>
+                <td>
+                    <a href="/faculty/sessions/{{ session.id }}/attendance" class="btn-small"><i class="fas fa-eye"></i> View</a>
+                    <a href="/faculty/sessions/{{ session.id }}/qr" class="btn-small" style="background: var(--secondary);"><i class="fas fa-qrcode"></i> QR</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p class="empty-state">No sessions found. <a href="/faculty/create">Create one</a></p>
+    {% endif %}
+    
+    <p class="hint" style="margin-top: 1.5rem;"><a href="/">← Back to Home</a></p>
+</div>
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}Session Created{% endblock %}
+
+{% block content %}
+<div class="success-container" style="text-align: center;">
+    <div style="font-size: 4rem; margin-bottom: 1rem;">🎉</div>
+    <h2>Session Created Successfully!</h2>
+    
+    <div class="session-info" style="text-align: left; margin: 2rem 0;">
+        <p><strong><i class="fas fa-book"></i> Course:</strong> {{ session.course.name }}</p>
+        <p><strong><i class="fas fa-user-tie"></i> Faculty:</strong> {{ session.faculty.name }}</p>
+        <p><strong><i class="fas fa-calendar"></i> Date:</strong> {{ session.session_date.strftime('%B %d, %Y at %I:%M %p') }}</p>
+    </div>
+    
+    <div class="remedial-code-box">
+        <p style="font-weight: 600; color: var(--gray-600);"><i class="fas fa-key"></i> Remedial Code</p>
+        <h1 class="remedial-code">{{ session.remedial_code }}</h1>
+        <p class="hint">Share this code with students to mark their attendance</p>
+    </div>
+    
+    <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+        <a href="/faculty/sessions/{{ session.id }}/qr" class="btn"><i class="fas fa-qrcode"></i> View QR Code</a>
+        <a href="/faculty/create" class="btn btn-secondary"><i class="fas fa-plus"></i> Create Another</a>
+        <a href="/faculty/sessions" class="btn btn-secondary"><i class="fas fa-list"></i> All Sessions</a>
+    </div>
+</div>
+{% endblock %}
